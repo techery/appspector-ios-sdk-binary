@@ -9,28 +9,38 @@ let package = Package(
     products: [
         .library(
             name: "AppSpector",
-            targets: ["AppSpectorSDK", "AppSpectorSDKE2E", "AppSpectorTVSDK", "AppSpectorOSXSDK"])
+            targets: ["AppSpectorSDK", "AppSpectorTVSDK", "AppSpectorOSXSDK"]),
+        // End-to-end encrypted SDK. themis is listed here so Xcode links and embeds it:
+        // binary targets can't declare dependencies (swiftlang/swift-package-manager#4449)
+        .library(
+            name: "AppSpectorE2E",
+            targets: ["AppSpectorSDKE2E", "themis"])
     ],
     targets: [
         .binaryTarget(
             name: "AppSpectorSDK",
             url: "https://github.com/techery/appspector-ios-sdk-binary/releases/download/1.5.1/AppSpectorSDK.xcframework.zip",
-            checksum: "cbe8e9dfda64fef1c74575dd0a4fb5a466f16881228110a811412b038f6705d3"
+            checksum: "1e138290fcce75e40b08a78966ec0724569ba3ece98320fa44fa747b1225e278"
         ),
         .binaryTarget(
             name: "AppSpectorSDKE2E",
             url: "https://github.com/techery/appspector-ios-sdk-binary/releases/download/1.5.1/AppSpectorSDKE2E.xcframework.zip",
-            checksum: "bdcd5432cac7b094413184e2394522255bdb886df2e9082e314030b7015ae8e2"
+            checksum: "f1baaca4fb3285c3fa020aa08f7f53ba133f4ea26ee4767f3f822571fdcb05e9"
         ),
         .binaryTarget(
             name: "AppSpectorTVSDK",
             url: "https://github.com/techery/appspector-ios-sdk-binary/releases/download/1.5.1/AppSpectorTVSDK.xcframework.zip",
-            checksum: "e5b1990eedc7c5ba6631aa75d7f8811a8f90077d999f2d5b98859ac163749e7d"
+            checksum: "cc50ae52342fb34dd18aaa9debd53cdd3546f4b1ffcbcfd7c1beeeb9053934fe"
         ),
         .binaryTarget(
             name: "AppSpectorOSXSDK",
             url: "https://github.com/techery/appspector-ios-sdk-binary/releases/download/1.5.1/AppSpectorOSXSDK.xcframework.zip",
-            checksum: "79d61c983430e937286b33f03600fc7f225111dddac81f4f84a0007488a9e799"
+            checksum: "d9b7937c0d4acb10c887cec5bf386ced5a1a9740e5162e7a41e8f6baac61bfb8"
+        ),
+        .binaryTarget(
+            name: "themis",
+            url: "https://github.com/cossacklabs/themis/releases/download/0.14.0/themis.xcframework.zip",
+            checksum: "182587c9070b94e552816d3cc174d64ea0f0a64d5b19483210bcf3dcac4d2658"
         )
     ]
 )
